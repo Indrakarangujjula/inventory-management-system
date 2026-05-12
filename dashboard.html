@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Inventory</h2>
+
+
+
+        <a
+            href="dashboard.html"
+            class="active-sidebar">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+
+        <a href="products.html">
+
+            <i class="fa-solid fa-box"></i>
+
+            <span>Products</span>
+
+        </a>
+
+
+
+        <a href="#"
+           onclick="logout()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+    </div>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <div class="top-bar">
+
+            <div>
+
+                <h1>Dashboard</h1>
+
+                <p class="sub-text">
+
+                    Inventory overview and analytics
+
+                </p>
+
+            </div>
+
+
+
+            <div class="top-actions">
+
+                <button
+                    class="theme-toggle"
+                    id="themeButton"
+                    onclick="toggleTheme()">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+
+
+                <button
+                    class="btn btn-orange"
+                    onclick="openQuickAdd()">
+
+                    Quick Add
+
+                </button>
+
+
+
+                <button
+                    class="btn btn-green"
+                    onclick="loadDashboard()">
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MAIN CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h2 id="totalProducts">0</h2>
+
+                <p>Total Products</p>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <h2 id="totalStock">0</h2>
+
+                <p>Total Stock</p>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <h2 id="totalValue">0</h2>
+
+                <p>Inventory Value</p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ANALYTICS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h2 id="inStockCount">0</h2>
+
+                <p>In Stock</p>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <h2 id="lowStockAnalytics">0</h2>
+
+                <p>Low Stock</p>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <h2 id="outOfStockCount">0</h2>
+
+                <p>Out Of Stock</p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TABLE -->
+
+        <div class="table-container">
+
+            <h2 style="margin-bottom:20px;">
+
+                Low Stock & Out Of Stock Products
+
+            </h2>
+
+
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Product</th>
+
+                        <th>Quantity</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="lowStockTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
